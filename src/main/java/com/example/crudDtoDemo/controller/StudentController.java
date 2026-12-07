@@ -1,7 +1,15 @@
 package com.example.crudDtoDemo.controller;
 
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -10,7 +18,7 @@ import com.example.crudDtoDemo.entity.Student;
 import com.example.crudDtoDemo.service.StudentService;
 
 @RestController
-@RequestMapping("api/students")
+@RequestMapping("/api/students")
 public class StudentController {
 
     StudentService studentService;
@@ -19,10 +27,54 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    @PostMapping("{id}")
-    public ResponseEntity<Student> create(@RequestBody Student student) {
-        Student studentResp = studentService.create(student);
-        return ResponseEntity.ok(studentResp);
+    @PostMapping
+    public ResponseEntity<Student> createStudent(@RequestBody Student student) {
+        Student studentResp = studentService.createStudent(student);
+        return ResponseEntity.status(HttpStatus.CREATED).body(studentResp);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Student> getStudent(@PathVariable Long id) {
+        Student student = studentService.getStudent(id);
+        if (student == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(student);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Student>> getAllStudents() {
+        List<Student> studentResp = studentService.getAllStudents();
+        if (studentResp.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(studentResp);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Student> updateStudent(@PathVariable Long id, @RequestBody Student studentReq) {
+        Student studentResp = studentService.updateStudent(id, studentReq);
+        if (studentResp == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(studentResp);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteStudent(@PathVariable Long id) {
+        Boolean isDeleted = studentService.deleteStudent(id);
+        if (!isDeleted) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Student not found");
+        }
+        return ResponseEntity.status(HttpStatus.OK).body("Student deleted successfully");
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<String> deleteStudentSoftly(@PathVariable Long id) {
+        Boolean isDeleted = studentService.deleteStudentSoftly(id);
+        if (!isDeleted) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Student not found");
+        }
+        return ResponseEntity.status(HttpStatus.OK).body("Student deleted successfully");
+    }
 }
