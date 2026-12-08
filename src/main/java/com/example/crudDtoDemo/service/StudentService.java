@@ -18,6 +18,7 @@ public class StudentService {
     }
 
     public Student createStudent(Student studentReq) {
+        studentReq.setDeleted(false);
         return studentRepository.save(studentReq);
     }
 
