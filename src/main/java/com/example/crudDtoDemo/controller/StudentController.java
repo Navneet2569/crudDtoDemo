@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.crudDtoDemo.dto.RequestDTO;
+import com.example.crudDtoDemo.dto.ResponseDTO;
 import com.example.crudDtoDemo.entity.Student;
 import com.example.crudDtoDemo.service.StudentService;
 
@@ -28,8 +30,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<Student> createStudent(@RequestBody Student student) {
-        Student studentResp = studentService.createStudent(student);
+    public ResponseEntity<ResponseDTO> createStudent(@RequestBody RequestDTO studentRequestDTO) {
+        ResponseDTO studentResp = studentService.createStudent(studentRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(studentResp);
     }
 

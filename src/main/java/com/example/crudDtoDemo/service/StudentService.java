@@ -5,6 +5,8 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.example.crudDtoDemo.dto.RequestDTO;
+import com.example.crudDtoDemo.dto.ResponseDTO;
 import com.example.crudDtoDemo.entity.Student;
 import com.example.crudDtoDemo.repository.StudentRepository;
 
@@ -17,9 +19,10 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
-    public Student createStudent(Student studentReq) {
-        studentReq.setDeleted(false);
-        return studentRepository.save(studentReq);
+    public ResponseDTO createStudent(RequestDTO studentRequestDTO) {
+        Student student = mapToEntity(studentRequestDTO);
+        Student studentResp = studentRepository.save(student);
+        return mapToDTO(studentResp);
     }
 
     public Student getStudent(Long id) {
@@ -68,5 +71,28 @@ public class StudentService {
         studentToSave.setDeleted(true);
         studentRepository.save(studentToSave);
         return true;
+    }
+
+    private Student mapToEntity(RequestDTO studentRequestDTO) {
+        Student student = new Student();
+        student.setName(studentRequestDTO.getName());
+        student.setRollNo(studentRequestDTO.getRollNo());
+        student.setSubject(studentRequestDTO.getSubject());
+        student.setEmail(studentRequestDTO.getEmail());
+        student.setAge(studentRequestDTO.getAge());
+        student.setDeleted(false);
+        return student;
+    }
+
+    private ResponseDTO mapToDTO(Student student) {
+        ResponseDTO responseDTO = new ResponseDTO();
+        responseDTO.setId(student.getId());
+        responseDTO.setName(student.getName());
+        responseDTO.setRollNo(student.getRollNo());
+        responseDTO.setSubject(student.getSubject());
+        responseDTO.setEmail(student.getEmail());
+        responseDTO.setAge(student.getAge());
+        responseDTO.setMessage("Student created successfully");
+        return responseDTO;
     }
 }
