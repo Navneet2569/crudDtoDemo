@@ -18,7 +18,6 @@ import com.example.crudDtoDemo.dto.CreateRequestDTO;
 import com.example.crudDtoDemo.dto.CreateResponseDTO;
 import com.example.crudDtoDemo.dto.UpdateRequestDTO;
 import com.example.crudDtoDemo.dto.UpdateResponseDTO;
-import com.example.crudDtoDemo.entity.Student;
 import com.example.crudDtoDemo.service.StudentService;
 
 @RestController
@@ -38,17 +37,17 @@ public class StudentController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Student> getStudent(@PathVariable Long id) {
-        Student student = studentService.getStudent(id);
-        if (student == null) {
+    public ResponseEntity<CreateResponseDTO> getStudent(@PathVariable Long id) {
+        CreateResponseDTO studentResp = studentService.getStudent(id);
+        if (studentResp == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
-        return ResponseEntity.status(HttpStatus.OK).body(student);
+        return ResponseEntity.status(HttpStatus.OK).body(studentResp);
     }
 
     @GetMapping
-    public ResponseEntity<List<Student>> getAllStudents() {
-        List<Student> studentResp = studentService.getAllStudents();
+    public ResponseEntity<List<CreateResponseDTO>> getAllStudents() {
+        List<CreateResponseDTO> studentResp = studentService.getAllStudents();
         if (studentResp.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }

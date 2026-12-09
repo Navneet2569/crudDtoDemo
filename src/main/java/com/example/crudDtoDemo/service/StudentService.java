@@ -30,17 +30,18 @@ public class StudentService {
         return mapToCreateDTO(studentResp);
     }
 
-    public Student getStudent(Long id) {
+    public CreateResponseDTO getStudent(Long id) {
         Optional<Student> studentResp = studentRepository.findById(id);
         if (studentResp.isPresent()) {
-            return studentResp.get();
+            return mapToCreateDTO(studentResp.get());
         }
         return null;
     }
 
-    public List<Student> getAllStudents() {
+    public List<CreateResponseDTO> getAllStudents() {
         List<Student> studentResp = studentRepository.findByDeletedIsFalse();
-        return studentResp;
+
+        return studentResp.stream().map(this::mapToCreateDTO).toList();
     }
 
     public UpdateResponseDTO updateStudent(Long id, UpdateRequestDTO studentReq) {
