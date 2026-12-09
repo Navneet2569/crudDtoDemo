@@ -1,5 +1,6 @@
 package com.example.crudDtoDemo.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,6 +22,8 @@ public class StudentService {
 
     public ResponseDTO createStudent(RequestDTO studentRequestDTO) {
         Student student = mapToEntity(studentRequestDTO);
+        student.setCreatedAt(LocalDateTime.now());
+        student.setUpdatedAt(LocalDateTime.now());
         Student studentResp = studentRepository.save(student);
         return mapToDTO(studentResp);
     }
@@ -49,6 +52,7 @@ public class StudentService {
         studentToSave.setEmail(studentReq.getEmail());
         studentToSave.setAge(studentReq.getAge());
         studentToSave.setDeleted(false);
+        studentToSave.setUpdatedAt(LocalDateTime.now());
 
         return studentRepository.save(studentToSave);
     }
@@ -92,6 +96,8 @@ public class StudentService {
         responseDTO.setSubject(student.getSubject());
         responseDTO.setEmail(student.getEmail());
         responseDTO.setAge(student.getAge());
+        responseDTO.setCreatedAt(student.getCreatedAt());
+        responseDTO.setUpdatedAt(student.getUpdatedAt());
         responseDTO.setMessage("Student created successfully");
         return responseDTO;
     }

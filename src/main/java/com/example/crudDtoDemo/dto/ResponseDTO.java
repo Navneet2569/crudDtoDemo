@@ -1,5 +1,7 @@
 package com.example.crudDtoDemo.dto;
 
+import java.time.LocalDateTime;
+
 public class ResponseDTO {
     private Long id;
     private String name;
@@ -7,6 +9,9 @@ public class ResponseDTO {
     private int rollNo;
     private String subject;
     private int age;
+    private String message;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
     public Long getId() {
         return id;
@@ -64,5 +69,20 @@ public class ResponseDTO {
         this.message = message;
     }
 
-    private String message;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
 }
