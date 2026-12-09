@@ -2,7 +2,7 @@ package com.example.crudDtoDemo.dto;
 
 import java.time.LocalDateTime;
 
-public class ResponseDTO {
+public class CreateResponseDTO {
     private Long id;
     private String name;
     private String email;

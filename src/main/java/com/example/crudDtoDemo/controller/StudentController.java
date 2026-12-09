@@ -14,8 +14,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.crudDtoDemo.dto.RequestDTO;
-import com.example.crudDtoDemo.dto.ResponseDTO;
+import com.example.crudDtoDemo.dto.CreateRequestDTO;
+import com.example.crudDtoDemo.dto.CreateResponseDTO;
+import com.example.crudDtoDemo.dto.UpdateRequestDTO;
+import com.example.crudDtoDemo.dto.UpdateResponseDTO;
 import com.example.crudDtoDemo.entity.Student;
 import com.example.crudDtoDemo.service.StudentService;
 
@@ -30,8 +32,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<ResponseDTO> createStudent(@RequestBody RequestDTO studentRequestDTO) {
-        ResponseDTO studentResp = studentService.createStudent(studentRequestDTO);
+    public ResponseEntity<CreateResponseDTO> createStudent(@RequestBody CreateRequestDTO studentRequestDTO) {
+        CreateResponseDTO studentResp = studentService.createStudent(studentRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(studentResp);
     }
 
@@ -54,8 +56,9 @@ public class StudentController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Student> updateStudent(@PathVariable Long id, @RequestBody Student studentReq) {
-        Student studentResp = studentService.updateStudent(id, studentReq);
+    public ResponseEntity<UpdateResponseDTO> updateStudent(@PathVariable Long id,
+            @RequestBody UpdateRequestDTO studentReq) {
+        UpdateResponseDTO studentResp = studentService.updateStudent(id, studentReq);
         if (studentResp == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }

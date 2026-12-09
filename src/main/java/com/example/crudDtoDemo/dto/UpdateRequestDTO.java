@@ -1,8 +1,7 @@
 package com.example.crudDtoDemo.dto;
 
-public class RequestDTO {
+public class UpdateRequestDTO {
     private String name;
-    private String email;
     private int rollNo;
     private String subject;
     private int age;
@@ -13,14 +12,6 @@ public class RequestDTO {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public int getRollNo() {
