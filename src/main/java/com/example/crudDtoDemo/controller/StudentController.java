@@ -20,6 +20,8 @@ import com.example.crudDtoDemo.dto.UpdateRequestDTO;
 import com.example.crudDtoDemo.dto.UpdateResponseDTO;
 import com.example.crudDtoDemo.service.StudentService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/students")
 public class StudentController {
@@ -31,7 +33,7 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<CreateResponseDTO> createStudent(@RequestBody CreateRequestDTO studentRequestDTO) {
+    public ResponseEntity<CreateResponseDTO> createStudent(@Valid @RequestBody CreateRequestDTO studentRequestDTO) {
         CreateResponseDTO studentResp = studentService.createStudent(studentRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(studentResp);
     }
@@ -56,7 +58,7 @@ public class StudentController {
 
     @PutMapping("/{id}")
     public ResponseEntity<UpdateResponseDTO> updateStudent(@PathVariable Long id,
-            @RequestBody UpdateRequestDTO studentReq) {
+            @Valid @RequestBody UpdateRequestDTO studentReq) {
         UpdateResponseDTO studentResp = studentService.updateStudent(id, studentReq);
         if (studentResp == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);

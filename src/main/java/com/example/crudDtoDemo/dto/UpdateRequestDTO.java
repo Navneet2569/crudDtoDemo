@@ -1,9 +1,18 @@
 package com.example.crudDtoDemo.dto;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class UpdateRequestDTO {
+
+    @NotBlank
     private String name;
-    private int rollNo;
+    @NotNull
+    private Integer rollNo;
+    @NotBlank
     private String subject;
+    @Min(value = 18)
     private int age;
 
     public String getName() {
