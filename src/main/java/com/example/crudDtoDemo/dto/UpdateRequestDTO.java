@@ -3,16 +3,20 @@ package com.example.crudDtoDemo.dto;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public class UpdateRequestDTO {
 
-    @NotBlank
+    @NotBlank(message = "Name cannot be null or empty")
+    @Size(min = 2, max = 50, message = "Name must be between 2 and 50 characters")
     private String name;
-    @NotNull
+    @NotBlank(message = "Email cannot be null or empty")
+    @NotNull(message = "Roll number is required")
     private Integer rollNo;
-    @NotBlank
+    @NotBlank(message = "Subject cannot be null or empty")
     private String subject;
-    @Min(value = 18)
+    @NotNull(message = "Age is required")
+    @Min(value = 18, message = "Age must be greater than 18")
     private int age;
 
     public String getName() {
