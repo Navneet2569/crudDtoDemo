@@ -70,10 +70,8 @@ public class StudentController {
 
     @PatchMapping("delete-soft/{id}")
     public ResponseEntity<String> deleteStudentSoftly(@PathVariable Long id) {
-        Boolean isDeleted = studentService.deleteStudentSoftly(id);
-        if (!isDeleted) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Student not found");
-        }
-        return ResponseEntity.status(HttpStatus.OK).body("Student deleted successfully");
+        studentService.deleteStudentSoftly(id);
+
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

@@ -2,7 +2,6 @@ package com.example.crudDtoDemo.service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -66,15 +65,13 @@ public class StudentService {
         studentRepository.delete(studentToDelete);
     }
 
-    public Boolean deleteStudentSoftly(Long id) {
-        Optional<Student> existingStudent = studentRepository.findByIdAndDeletedIsFalse(id);
-        if (existingStudent.isEmpty()) {
-            return false;
-        }
-        Student studentToSave = existingStudent.get();
-        studentToSave.setDeleted(true);
-        studentRepository.save(studentToSave);
-        return true;
+    public void deleteStudentSoftly(Long id) {
+        Student existingStudent = studentRepository.findByIdAndDeletedIsFalse(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Student with id " + id + " not found"));
+
+        existingStudent.setDeleted(true);
+        existingStudent.setUpdatedAt(LocalDateTime.now());
+        studentRepository.save(existingStudent);
     }
 
     private Student mapToCreateEntity(CreateRequestDTO studentRequestDTO) {
