@@ -11,8 +11,8 @@ import com.example.crudDtoDemo.dto.CreateResponseDTO;
 import com.example.crudDtoDemo.dto.UpdateRequestDTO;
 import com.example.crudDtoDemo.dto.UpdateResponseDTO;
 import com.example.crudDtoDemo.entity.Student;
-import com.example.crudDtoDemo.exception.ResourceNotFoundException;
 import com.example.crudDtoDemo.exception.DuplicateResourceException;
+import com.example.crudDtoDemo.exception.ResourceNotFoundException;
 import com.example.crudDtoDemo.repository.StudentRepository;
 
 @Service
@@ -46,26 +46,24 @@ public class StudentService {
     }
 
     public UpdateResponseDTO updateStudent(Long id, UpdateRequestDTO studentReq) {
-        Optional<Student> existingStudent = studentRepository.findByIdAndDeletedIsFalse(id);
-        if (existingStudent.isEmpty())
-            return null;
-        Student studentToSave = existingStudent.get();
-        studentToSave.setName(studentReq.getName());
-        studentToSave.setRollNo(studentReq.getRollNo());
-        studentToSave.setSubject(studentReq.getSubject());
-        studentToSave.setAge(studentReq.getAge());
-        studentToSave.setUpdatedAt(LocalDateTime.now());
-        Student studentResp = studentRepository.save(studentToSave);
+        Student existingStudent = studentRepository.findByIdAndDeletedIsFalse(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Student with id " + id + " not found"));
+
+        existingStudent.setName(studentReq.getName());
+        existingStudent.setRollNo(studentReq.getRollNo());
+        existingStudent.setSubject(studentReq.getSubject());
+        existingStudent.setAge(studentReq.getAge());
+        existingStudent.setUpdatedAt(LocalDateTime.now());
+
+        Student studentResp = studentRepository.save(existingStudent);
+
         return mapToUpdateDTO(studentResp);
     }
 
-    public Boolean deleteStudent(Long id) {
-        Boolean isStudent = studentRepository.existsById(id);
-        if (!isStudent) {
-            return false;
-        }
-        studentRepository.deleteById(id);
-        return true;
+    public void deleteStudent(Long id) {
+        Student studentToDelete = studentRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Student with id " + id + " not found"));
+        studentRepository.delete(studentToDelete);
     }
 
     public Boolean deleteStudentSoftly(Long id) {
