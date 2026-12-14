@@ -11,6 +11,8 @@ import com.example.crudDtoDemo.dto.CreateResponseDTO;
 import com.example.crudDtoDemo.dto.UpdateRequestDTO;
 import com.example.crudDtoDemo.dto.UpdateResponseDTO;
 import com.example.crudDtoDemo.entity.Student;
+import com.example.crudDtoDemo.exception.ResourceNotFoundException;
+import com.example.crudDtoDemo.exception.DuplicateResourceException;
 import com.example.crudDtoDemo.repository.StudentRepository;
 
 @Service
@@ -24,18 +26,17 @@ public class StudentService {
 
     public CreateResponseDTO createStudent(CreateRequestDTO studentRequestDTO) {
         Student student = mapToCreateEntity(studentRequestDTO);
-        student.setCreatedAt(LocalDateTime.now());
-        student.setUpdatedAt(LocalDateTime.now());
+        if (emailExists(student)) {
+            throw new DuplicateResourceException("Student with email " + student.getEmail() + " already exists");
+        }
         Student studentResp = studentRepository.save(student);
         return mapToCreateDTO(studentResp);
     }
 
     public CreateResponseDTO getStudent(Long id) {
-        Optional<Student> studentResp = studentRepository.findById(id);
-        if (studentResp.isPresent()) {
-            return mapToCreateDTO(studentResp.get());
-        }
-        return null;
+        Student studentResp = studentRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Student with id " + id + " not found"));
+        return mapToCreateDTO(studentResp);
     }
 
     public List<CreateResponseDTO> getAllStudents() {
@@ -85,6 +86,8 @@ public class StudentService {
         student.setSubject(studentRequestDTO.getSubject());
         student.setEmail(studentRequestDTO.getEmail());
         student.setAge(studentRequestDTO.getAge());
+        student.setCreatedAt(LocalDateTime.now());
+        student.setUpdatedAt(LocalDateTime.now());
         student.setDeleted(false);
         return student;
     }
@@ -115,5 +118,9 @@ public class StudentService {
         responseDTO.setUpdatedAt(student.getUpdatedAt());
         responseDTO.setMessage("Student updated successfully");
         return responseDTO;
+    }
+
+    private Boolean emailExists(Student student) {
+        return studentRepository.existsByEmail(student.getEmail());
     }
 }

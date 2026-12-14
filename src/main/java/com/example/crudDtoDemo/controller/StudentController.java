@@ -41,9 +41,6 @@ public class StudentController {
     @GetMapping("/{id}")
     public ResponseEntity<CreateResponseDTO> getStudent(@PathVariable Long id) {
         CreateResponseDTO studentResp = studentService.getStudent(id);
-        if (studentResp == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
-        }
         return ResponseEntity.status(HttpStatus.OK).body(studentResp);
     }
 
